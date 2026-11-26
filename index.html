@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аспекты</title>
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b6fd4">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button type="button" id="add-cell" class="primary">+ Ячейка</button>
+  <button type="button" id="open-aspects">Аспекты</button>
+  <button type="button" id="open-sets">Наборы</button>
+  <button type="button" id="open-plan">План</button>
+</header>
+
+<main>
+  <p id="empty" class="hint" hidden>Ячеек пока нет. Нажми «+ Ячейка».</p>
+  <div id="board" class="board"></div>
+</main>
+
+<dialog id="day-dlg">
+  <h2>План дня</h2>
+  <div class="daynav">
+    <button type="button" id="day-prev" aria-label="Предыдущий день">‹</button>
+    <input type="date" id="day-date">
+    <button type="button" id="day-next" aria-label="Следующий день">›</button>
+  </div>
+  <div class="row">
+    <button type="button" id="day-today">Сегодня</button>
+    <span id="day-label" class="hint"></span>
+  </div>
+  <ul id="day-list" class="items"></ul>
+  <p id="day-empty" class="hint" hidden>На этот день ничего не запланировано.</p>
+  <div class="row">
+    <button type="button" id="day-add-aspects">+ Аспекты</button>
+    <button type="button" id="day-add-sets">+ Набор</button>
+  </div>
+  <div class="row">
+    <button type="button" id="day-open-cal">На другие дни…</button>
+    <span class="spacer"></span>
+    <button type="button" id="day-close">Закрыть</button>
+  </div>
+</dialog>
+
+<dialog id="cal-dlg">
+  <h2>Планы на дни</h2>
+  <div class="daynav">
+    <button type="button" id="cal-prev" aria-label="Предыдущий месяц">‹</button>
+    <span id="cal-month" class="cal-month"></span>
+    <button type="button" id="cal-next" aria-label="Следующий месяц">›</button>
+  </div>
+  <div id="cal-grid" class="cal"></div>
+  <p id="cal-info" class="hint"></p>
+  <div class="row">
+    <button type="button" id="cal-add-aspects">+ Аспекты</button>
+    <button type="button" id="cal-add-sets">+ Набор</button>
+  </div>
+  <div class="row">
+    <button type="button" id="cal-open-day" title="Открыть выбранный день">Открыть</button>
+    <button type="button" id="cal-clear">Сбросить</button>
+    <span class="spacer"></span>
+    <button type="button" id="cal-close">Закрыть</button>
+  </div>
+</dialog>
+
+<dialog id="sets-dlg">
+  <h2>Наборы аспектов</h2>
+  <ul id="sets-list" class="list"></ul>
+  <p id="sets-empty" class="hint" hidden>Наборов пока нет.</p>
+  <div class="row">
+    <button type="button" id="sets-add" class="primary">+ Набор</button>
+    <span class="spacer"></span>
+    <button type="button" id="sets-close">Закрыть</button>
+  </div>
+</dialog>
+
+<dialog id="set-dlg">
+  <form id="set-form">
+    <h2 id="set-heading"></h2>
+    <label>Название
+      <input id="set-name" required maxlength="60" autocomplete="off">
+    </label>
+    <p class="hint">Аспекты в наборе</p>
+    <ul id="set-aspects" class="items"></ul>
+    <p id="set-no-aspects" class="hint" hidden>Аспектов пока нет. Сначала добавь их в «Аспекты».</p>
+    <div class="row">
+      <button type="button" id="set-delete" class="danger" hidden>Удалить</button>
+      <span class="spacer"></span>
+      <button type="button" id="set-cancel">Отмена</button>
+      <button type="submit" class="primary">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="pick-dlg">
+  <form id="pick-form">
+    <h2 id="pick-title"></h2>
+    <ul id="pick-list" class="items"></ul>
+    <p id="pick-empty" class="hint" hidden></p>
+    <div class="row">
+      <span class="spacer"></span>
+      <button type="button" id="pick-cancel">Отмена</button>
+      <button type="submit" class="primary" id="pick-ok">Добавить</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="aspects-dlg">
+  <h2>Аспекты</h2>
+  <ul id="aspects-list" class="list"></ul>
+  <p id="aspects-empty" class="hint" hidden>Аспектов пока нет.</p>
+  <div class="row">
+    <button type="button" id="aspects-add" class="primary">+ Аспект</button>
+    <span class="spacer"></span>
+    <button type="button" id="aspects-close">Закрыть</button>
+  </div>
+</dialog>
+
+<dialog id="aspect-dlg">
+  <form id="aspect-form">
+    <h2 id="aspect-heading"></h2>
+    <label>Название
+      <input id="aspect-name" required maxlength="60" autocomplete="off">
+    </label>
+    <div class="row" id="aspect-move">
+      <button type="button" id="aspect-up">↑ Выше</button>
+      <button type="button" id="aspect-down">↓ Ниже</button>
+    </div>
+    <div class="row">
+      <button type="button" id="aspect-delete" class="danger">Удалить</button>
+      <span class="spacer"></span>
+      <button type="button" id="aspect-cancel">Отмена</button>
+      <button type="submit" class="primary">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="count-dlg">
+  <form id="count-form">
+    <h2>Выполнено</h2>
+    <label for="count-input">Количество</label>
+    <div class="stepper">
+      <button type="button" id="count-minus" aria-label="Меньше">−</button>
+      <input id="count-input" type="number" min="1" step="1" inputmode="numeric">
+      <button type="button" id="count-plus" aria-label="Больше">+</button>
+    </div>
+    <div class="row">
+      <button type="button" id="count-clear" class="danger" hidden>Снять отметку</button>
+      <span class="spacer"></span>
+      <button type="button" id="count-cancel">Отмена</button>
+      <button type="submit" class="primary">Готово</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cell-dlg">
+  <form id="cell-form">
+    <h2 id="cell-heading"></h2>
+    <label>Аспект
+      <select id="cell-aspect"></select>
+    </label>
+    <label>Название
+      <input id="cell-title" maxlength="40" autocomplete="off">
+    </label>
+    <label>Картинка
+      <input id="cell-file" type="file" accept="image/*">
+    </label>
+    <img id="cell-preview" alt="" hidden>
+    <div class="row">
+      <button type="button" id="cell-img-remove" hidden>Убрать картинку</button>
+    </div>
+    <div class="row">
+      <button type="button" id="cell-delete" class="danger" hidden>Удалить</button>
+      <span class="spacer"></span>
+      <button type="button" id="cell-cancel">Отмена</button>
+      <button type="submit" class="primary">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
